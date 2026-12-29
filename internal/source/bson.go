@@ -15,8 +15,9 @@ const maxDocumentSize = 16 << 20 // 16 MiB
 // back. It stops at the first error. The sequence can only be ranged over once,
 // because it consumes r.
 //
-// Embedded documents and arrays only have their length checked, so code that
-// walks into them must still handle errors.
+// Only the top level of each document is checked. The contents of strings,
+// arrays and embedded documents may still be corrupt, so handle errors when
+// walking into them. RawValue methods such as StringValue can panic.
 func ReadBSONFile(r io.Reader) iter.Seq2[bson.Raw, error] {
 	return func(yield func(bson.Raw, error) bool) {
 		var header [4]byte
