@@ -18,7 +18,7 @@ const emptyDoc = "\x05\x00\x00\x00\x00"
 
 func readAll(data []byte) ([]bson.Raw, error) {
 	var docs []bson.Raw
-	for doc, err := range source.ReadBSONFile(bytes.NewReader(data)) {
+	for doc, err := range source.ReadBSON(bytes.NewReader(data)) {
 		if err != nil {
 			return docs, err
 		}
@@ -36,7 +36,7 @@ func readFixture(t testing.TB) []byte {
 	return data
 }
 
-func TestReadBSONFileReturnsEveryDocument(t *testing.T) {
+func TestReadBSONReturnsEveryDocument(t *testing.T) {
 	// The output of bsondump for the same file.
 	want := []string{
 		`{"_id":{"$oid":"65a000000000000000000001"},"placedAt":{"$date":{"$numberLong":"1705311000000"}},"total":{"$numberDecimal":"19.99"},"items":[{"sku":"MUG-1","sizes":[{"$numberInt":"1"},{"$numberInt":"2"}]},{"sku":"PEN-7","sizes":[]}]}`,
@@ -62,7 +62,7 @@ func TestReadBSONFileReturnsEveryDocument(t *testing.T) {
 	}
 }
 
-func TestReadBSONFileEmptyFile(t *testing.T) {
+func TestReadBSONEmptyFile(t *testing.T) {
 	docs, err := readAll(nil)
 	if err != nil {
 		t.Fatal(err)
@@ -72,7 +72,7 @@ func TestReadBSONFileEmptyFile(t *testing.T) {
 	}
 }
 
-func TestReadBSONFileBadInput(t *testing.T) {
+func TestReadBSONBadInput(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string
@@ -106,7 +106,7 @@ func TestReadBSONFileBadInput(t *testing.T) {
 	}
 }
 
-func FuzzReadBSONFile(f *testing.F) {
+func FuzzReadBSON(f *testing.F) {
 	f.Add([]byte{})
 	f.Add([]byte(emptyDoc))
 	f.Add(readFixture(f))
