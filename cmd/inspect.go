@@ -8,7 +8,7 @@ import (
 
 var inspectCmd = &cobra.Command{
 	Use:   "inspect <source>",
-	Short: "Inspect a MongoDB database shape",
+	Short: "List the collections in a source",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		fmt.Printf("Args received: %v\n", args)
